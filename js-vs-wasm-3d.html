@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1430">
+  <meta name="robots" content="noindex">
+  <title>DFTZ experiments — JavaScript vs WebAssembly in 3D</title>
+  <link rel="icon" href="dftz-mark.svg" type="image/svg+xml">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <style>
+    :root { --gold: #e8c46a; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1430; color: #f4e7cc; font: 13px/1.45 var(--mono); }
+    canvas#view { display: block; width: 100vw; height: 100vh; cursor: grab; }
+    .panel { position: fixed; left: 16px; top: 16px; width: min(380px, calc(100vw - 32px)); padding: 14px 16px; border-radius: 10px;
+      background: rgba(18,12,28,.86); border: 1px solid #4b3e66; }
+    .panel h1 { margin: 0 0 2px; font-size: 16px; color: var(--gold); }
+    .panel p { margin: 0 0 10px; color: #cfc3aa; }
+    .row { display: flex; gap: 6px; margin: 0 0 8px; flex-wrap: wrap; }
+    .row button, .row select { font: inherit; color: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #4b3e66; background: #241a36; cursor: pointer; }
+    .row button[aria-pressed="true"] { border-color: var(--gold); color: #1b1430; background: var(--gold); }
+    .stats { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 10px 0 0; }
+    .stats dt { color: #a99cc4; }
+    .stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    .stats dd b { color: var(--gold); }
+    table { width: 100%; margin-top: 10px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 3px 4px; text-align: right; border-bottom: 1px solid #3a2f50; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: #a99cc4; font-weight: 500; }
+    .note { margin-top: 8px; font-size: 11px; color: #a99cc4; }
+    .home { position: fixed; right: 16px; top: 16px; color: #f4e7cc; text-decoration: none; padding: 6px 12px; border: 1px solid #4b3e66; border-radius: 999px; background: rgba(18,12,28,.8); }
+    #VRButton { left: auto !important; right: 16px !important; bottom: 16px !important; transform: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <section class="panel" aria-labelledby="title">
+    <h1 id="title">3D performance test</h1>
+    <p>The same ball physics written twice, in JavaScript and in Rust compiled to WebAssembly. three.js draws both the same way, so only the physics changes.</p>
+    <div class="row" role="group" aria-label="Physics engine">
+      <button type="button" data-engine="js" aria-pressed="false">JavaScript</button>
+      <button type="button" data-engine="wasm" aria-pressed="true">Rust → WebAssembly</button>
+    </div>
+    <div class="row">
+      <label>Balls
+        <select id="count">
+          <option>2000</option><option>5000</option><option selected>10000</option><option>20000</option><option>40000</option>
+        </select>
+      </label>
+      <button type="button" id="run">Run the full test</button>
+    </div>
+    <dl class="stats" id="stats"></dl>
+    <div id="results"></div>
+    <p class="note">Drag to orbit, scroll to zoom. On a Quest: Enter VR, trigger switches engine, grip changes the ball count.</p>
+  </section>
+  <a class="home" href="./">← All experiments</a>
+  <script type="module" src="js-vs-wasm-3d/bench.js"></script>
+</body>
+</html>

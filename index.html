@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1430">
+  <title>DFTZ Experiments</title>
+  <meta name="description" content="Small tests of web 3D, Rust compiled to WebAssembly, and WebXR, each a single page that runs in a browser or on a Quest.">
+  <link rel="icon" href="dftz-mark.svg" type="image/svg+xml">
+  <style>
+    :root { --gold: #e8c46a; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #1b1430; color: #f4e7cc; font: 15px/1.6 var(--mono); }
+    main { width: min(760px, 92vw); margin: 0 auto; padding: 56px 0 72px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    header img { width: 40px; }
+    h1 { margin: 0; font-size: 28px; color: var(--gold); }
+    .lede { margin: 0 0 36px; color: #cfc3aa; }
+    .card { display: block; padding: 20px 22px; border: 1px solid #4b3e66; border-radius: 12px; background: #221838; color: inherit; text-decoration: none; }
+    .card:hover, .card:focus-visible { border-color: var(--gold); }
+    .card h2 { margin: 0 0 4px; font-size: 19px; color: var(--gold); }
+    .card .tags { margin: 0 0 10px; font-size: 12px; color: #a99cc4; }
+    .card p { margin: 0 0 8px; }
+    .card p:last-child { margin: 0; }
+    footer { margin-top: 40px; font-size: 13px; color: #a99cc4; }
+    footer a { color: #f4e7cc; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="dftz-mark.svg" alt="">
+      <h1>DFTZ Experiments</h1>
+    </header>
+    <p class="lede">Small tests of web 3D, Rust compiled to WebAssembly, and WebXR. Each is one page that runs in a desktop browser or on a Quest, with its numbers on screen.</p>
+
+    <a class="card" href="js-vs-wasm-3d.html">
+      <h2>JavaScript vs WebAssembly in 3D</h2>
+      <p class="tags">three.js · Rust → WebAssembly · WebXR</p>
+      <p>A fountain of up to 40,000 colliding balls. The same physics is written twice, in JavaScript and in Rust, and three.js draws both. Switch between them and watch the physics time.</p>
+      <p>First result, in Chrome on an M-series Mac: Rust was about 1.2× faster at every size. The Rust module is 20 KB and ready in a few milliseconds.</p>
+    </a>
+
+    <footer>
+      Source on <a href="https://github.com/nathanabrewer/dftz-experiments">GitHub</a> (MIT). Part of <a href="https://dftz.org/">dftz.org</a>.
+    </footer>
+  </main>
+</body>
+</html>

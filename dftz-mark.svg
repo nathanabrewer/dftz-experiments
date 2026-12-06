@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">DFTZ maker mark</title>
+  <desc id="desc">A compact two by two DFTZ monogram in a square inspection stamp.</desc>
+  <rect width="160" height="160" fill="#11110e"/>
+  <path d="M13 13h134v134H13z" fill="none" stroke="#d5ff36" stroke-width="6"/>
+  <path d="M80 13v134M13 80h134" stroke="#d5ff36" stroke-width="3"/>
+  <g fill="#f1efe7">
+    <path d="M27 27h20c17 0 25 7 25 20v0c0 13-8 20-25 20H27V27zm12 10v20h8c8 0 12-3 12-10s-4-10-12-10h-8z"/>
+    <path d="M93 27h42v10h-29v6h25v10h-25v14H93V27z"/>
+    <path d="M25 93h48v11H56v31H42v-31H25V93z"/>
+    <path d="M90 93h46v10l-28 21h29v11H89v-10l28-21H90V93z"/>
+  </g>
+  <circle cx="147" cy="147" r="7" fill="#d5ff36"/>
+</svg>
