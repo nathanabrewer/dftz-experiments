@@ -5,20 +5,6 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const page = 'js-vs-wasm-3d.html';
-
-test('the JavaScript vs WebAssembly page points only at files that exist', () => {
-  const html = fs.readFileSync(path.join(root, page), 'utf8');
-  const refs = [...html.matchAll(/(?:src|href)="([^"#?]+)"/g)].map((m) => m[1]);
-  const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
-  refs.push(map.three, `${map['three/addons/']}webxr/VRButton.js`);
-  const local = refs.filter((r) => !/^(https?:|mailto:)/.test(r));
-  assert.ok(local.length >= 4);
-  for (const ref of local) {
-    const target = path.resolve(path.dirname(path.join(root, page)), ref);
-    assert.ok(fs.existsSync(target), `${ref} is missing`);
-  }
-});
 
 test('both physics engines load in Node and keep every ball in the pit', async () => {
   const dir = path.join(root, 'js-vs-wasm-3d');

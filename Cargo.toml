@@ -2,8 +2,20 @@
 members = ["crates/*"]
 resolver = "2"
 
+[workspace.dependencies]
+# Pinned exactly: the JavaScript glue and the wasm-bindgen CLI that writes it
+# must be the same version, or the module fails to load. The build script
+# checks the installed CLI against this line.
+wasm-bindgen = "=0.2.129"
+js-sys = "=0.3.106"
+web-sys = "=0.3.106"
+
 [profile.release]
 opt-level = 3
 lto = true
 codegen-units = 1
 panic = "abort"
+
+# The boot page is about loading fast, so its module is built for size.
+[profile.release.package.dftz-boot3d]
+opt-level = "z"
