@@ -1,0 +1,35 @@
+[package]
+name = "dftz-boot3d"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "The minimal Rust/WebAssembly 3D app: builds its own page, draws with WebGL2, no JavaScript framework."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = { workspace = true }
+js-sys = { workspace = true }
+
+[dependencies.web-sys]
+workspace = true
+features = [
+  "Document",
+  "Element",
+  "EventTarget",
+  "HtmlCanvasElement",
+  "HtmlElement",
+  "Node",
+  "Performance",
+  "PerformanceEntry",
+  "PerformanceResourceTiming",
+  "WebGl2RenderingContext",
+  "WebGlBuffer",
+  "WebGlProgram",
+  "WebGlShader",
+  "WebGlUniformLocation",
+  "WebGlVertexArrayObject",
+  "Window",
+]

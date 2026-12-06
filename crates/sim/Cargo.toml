@@ -11,6 +11,4 @@ description = "Particle fountain for the 3D performance test: the Rust side of a
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# Pinned exactly: the JavaScript glue and the wasm-bindgen CLI that writes it
-# must be the same version, or the module fails to load.
-wasm-bindgen = "=0.2.129"
+wasm-bindgen = { workspace = true }
